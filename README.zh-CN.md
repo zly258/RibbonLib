@@ -25,36 +25,20 @@ RibbonLib 将命令所有权与 Ribbon 界面呈现解耦：宿主应用通过 `
 
 ## 架构概览
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                            Host Application                             │
-│  ┌──────────────────────────────┐     ┌──────────────────────────────┐  │
-│  │  QAction Commands & State    │     │  Optional JSON Definitions   │  │
-│  │  (text, icon, checked, slot) │     │  (actions.json, ribbon.json) │  │
-│  └──────────────┬───────────────┘     └──────────────┬───────────────┘  │
-└─────────────────┼────────────────────────────────────┼──────────────────┘
-                  │ bind QAction                       │ QRibbonHelper
-                  ▼                                    ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│               QRibbonWidget (QMainWindow::setMenuWidget)                │
-│  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │ Top Bar: QApplicationButton | QTabBar (Context Tabs) | AccessBar  │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-│                                    │                                    │
-│                                    ▼                                    │
-│  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │ QRibbonTab (Scrollable Tab Content)                               │  │
-│  │   └─▶ QRibbonGroup                                                │  │
-│  │         ├─▶ QRibbonButton (Large / Small)                         │  │
-│  │         └─▶ QRibbonSplitButton ──▶ QRibbonMenu                    │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     │ scoped presentation
-                                     ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│  Internal Presentation Layer                                            │
-│  QRibbonStyle (embedded ribbon.qss) | QRibbonMetrics | QRibbonTextLayout│
-└─────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    Action["宿主 QAction"]
+    JSON["可选 JSON"]
+    Ribbon["QRibbonWidget"]
+    Tabs["页签与分组"]
+    Buttons["大、小、分裂按钮"]
+    Style["局部 QSS / DPI"]
+    Action --> Ribbon
+    JSON --> Ribbon
+    Ribbon --> Tabs
+    Tabs --> Buttons
+    Style --> Ribbon
+    Style --> Buttons
 ```
 
 ## 快速安装
