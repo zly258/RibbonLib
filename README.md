@@ -1,6 +1,6 @@
 <h1 align="center">RibbonLib</h1>
 
-<p align="center">A compact Qt Widgets Ribbon library for CAD, BIM, and engineering desktop applications built around a QAction-first design.</p>
+<p align="center"><b>Build industrial desktop Ribbon interfaces around existing QActions: automatic command-state sync, large/small controls, context tabs, DPI-aware sizing and scoped styles.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

@@ -1,6 +1,6 @@
 <h1 align="center">RibbonLib</h1>
 
-<p align="center">面向 CAD、BIM 与工程桌面应用的轻量 Qt Widgets Ribbon 控件库，采用 QAction 优先设计。</p>
+<p align="center"><b>用现有 QAction 快速搭建工业 CAD 风格 Ribbon：命令状态自动同步、大/小分组控件、上下文页签、DPI 自适应与局部样式。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
